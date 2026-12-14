@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{intro}} {{full}}.">
+<meta property="og:title" content="{{title}}"><meta property="og:description" content="{{intro}}"><meta property="og:type" content="website">
+<meta name="theme-color" content="#dce6da">{{robots}}{{canonical}}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dce6da'/%3E%3Cpath d='M2 18h8l3-11 5 19 3-8h9' fill='none' stroke='%23d63a1f' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{{jsonld}}</script>
+<script>
+// The opening plays once per visit. After a reload the page comes straight back, in the colour it had before.
+// If the 3D part never arrives, the plain page opens by itself after 9 s.
+(d => { let seen, look; try { seen = sessionStorage.seen; look = (sessionStorage.look || '').split(' '); sessionStorage.seen = 1; } catch {}
+  const how = performance.getEntriesByType('navigation')[0]?.type, test = /[?&](hold|open)=/.test(location.search);
+  d.classList.add('anim'); if (test || (!seen && !location.hash && how !== 'reload' && how !== 'back_forward')) d.classList.add('loading');
+  else { d.classList.add('gl', 'wait'); if (look?.[1]) { d.style.setProperty('--back', look[0]); d.style.setProperty('--fg', look[1]); } }
+  window.__plain = () => d.classList.remove('loading', 'gl', 'wait'); window.__net = setTimeout(window.__plain, 9000); setTimeout(() => window.__page || d.classList.remove('anim'), 4000); })(document.documentElement);
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#people">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="load" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><span id="pct">0</span></div>
+<header id="top"><a class="brand" href="#">{{short}}</a><nav aria-label="Main">{{nav}}</nav><details class="menu"><summary>Menu</summary><nav aria-label="Menu">{{nav}}</nav></details></header>
+<main>
+<div id="story">
+<section class="ch hero" data-ch="hero"><div class="cap"><h1><span class="word">{{short}}</span><span class="full">{{full}}</span></h1><p>{{intro}}</p><nav class="ways" aria-label="Research fields">{{ways}}</nav></div></section>
+{{chapters}}
+<section class="ch last" data-ch="line"><div class="cap"><p class="closing">{{closing}}</p></div></section>
+</div>
+<div id="page">
+<section id="people" class="sec pi"><h2>Principal investigator</h2>
+ <div class="pic">{{photo}}</div>
+ <div class="who"><h3>{{sname}}</h3><p class="role">{{role}}</p>{{sbio}}{{slinks}}</div>
+ {{people}}
+</section>
+{{pubs}}
+<section id="join" class="sec doors"><h2>Three ways in</h2><div class="three">{{doors}}</div></section>
+</div>
+</main>
+<footer>
+ <div class="call"><h2>Send us a signal.</h2><p>{{full}}</p><div class="reach">{{mailbig}}</div></div>
+ <nav class="fnav" aria-label="Footer"><div class="ways"><h3>Research</h3>{{ways}}</div><div><h3>The lab</h3><a href="#people">People</a><a href="#publications">Publications</a><a href="#join">Join</a></div></nav>
+ <canvas class="string" aria-hidden="true"></canvas>
+ <div class="giant" aria-hidden="true"><div>{{letters}}</div></div>
+ <p class="legal"><span>© {{year}} {{short}}</span><span>{{place}}</span><a href="#top">Back to top</a></p>
+</footer>
+<script type="module" src="page.js"></script>
+<script type="module" src="footer.js"></script>
+<script type="module" src="scene.js" onerror="window.__plain()"></script>
+</body>
+</html>

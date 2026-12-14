@@ -1,0 +1,423 @@
+[
+ {
+  "title": "An efficient deep attention framework for multi-rotor UAVs fault diagnosis",
+  "year": 2026,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Davood Asadi",
+   "Mohammad Khaneghaei",
+   "Ferdous Sohel"
+  ],
+  "venue": "Applied Mathematics and Computation",
+  "url": "https://doi.org/10.1016/j.amc.2026.130170",
+  "code": null,
+  "fields": [
+   "autonomous"
+  ]
+ },
+ {
+  "title": "Explainable machine learning assisted SCAPS 1D optimization of lead free Cs2TiBr6/MASnI3 dual absorber perovskite solar cells",
+  "year": 2026,
+  "authors": [
+   "Rabbi Al Nahiyan",
+   "Md. Najmul Mowla",
+   "Md. Adnan Sami"
+  ],
+  "venue": "Materials Chemistry and Physics",
+  "url": "https://doi.org/10.1016/j.matchemphys.2026.133353",
+  "code": null,
+  "fields": []
+ },
+ {
+  "title": "Explainable hybrid deep learning for monthly precipitable water vapor forecasting over Türkiye",
+  "year": 2026,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Tahir Durhasan",
+   "Mehmet Bilgili",
+   "Muhammed M. Aksoy",
+   "Engin Pinar"
+  ],
+  "venue": "Meteorology and Atmospheric Physics",
+  "url": "https://doi.org/10.1007/s00703-026-01179-y",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "Explainable transformer with optimized attention for industrial oilseed groundnut leaf stress recognition",
+  "year": 2026,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Gökay Dişken",
+   "Davood Asadi",
+   "Khaled M. Rabie",
+   "Thokozani Shongwe"
+  ],
+  "venue": "Industrial Crops and Products",
+  "url": "https://doi.org/10.1016/j.indcrop.2026.123828",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "RIS assisted energy aware multi agent adaptive SAC for UAV aided IoT network path planning and obstacle avoidance",
+  "year": 2026,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Davood Asadi",
+   "Khaled M. Rabie",
+   "Thokozani Shongwe"
+  ],
+  "venue": "Scientific Reports",
+  "url": "https://doi.org/10.1038/s41598-026-60464-3",
+  "code": null,
+  "fields": [
+   "autonomous"
+  ]
+ },
+ {
+  "title": "Explainable hourly global solar radiation forecasting using a CNN–BiLSTM model with temperature scaled softmax attention",
+  "year": 2026,
+  "authors": [
+   "Md. Najmul Mowla",
+   "N. Filiz Tumen Ozdil",
+   "Khaled M. Rabie",
+   "Thokozani Shongwe"
+  ],
+  "venue": "Scientific Reports",
+  "url": "https://doi.org/10.1038/s41598-026-61388-8",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "Towards Efficient and Explainable Colorectal Histopathology Classification in IoT-Enabled eHealth via Compact Attention Fusion",
+  "year": 2026,
+  "authors": [
+   "Neazmul Mowla",
+   "Md. Najmul Mowla",
+   "Khaled M. Rabie",
+   "Abdallah Moubayed"
+  ],
+  "venue": "2026 International Wireless Communications and Mobile Computing (IWCMC)",
+  "url": "https://doi.org/10.1109/iwcmc69287.2026.11580108",
+  "code": null,
+  "fields": [
+   "health"
+  ]
+ },
+ {
+  "title": "Projecting global mean total column water vapor through 2050 using univariate and multivariate time series models",
+  "year": 2026,
+  "authors": [
+   "Tahir Durhasan",
+   "Md. Najmul Mowla",
+   "Mehmet Bilgili"
+  ],
+  "venue": "Acta Geophysica",
+  "url": "https://doi.org/10.1007/s11600-026-01847-y",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "Multimodal deep learning for estimating mean precipitable water vapor",
+  "year": 2026,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Muhammed M. Aksoy",
+   "Engin Pinar",
+   "Mehmet Bilgili",
+   "Tahir Durhasan"
+  ],
+  "venue": "Quarterly Journal of the Royal Meteorological Society",
+  "url": "https://doi.org/10.1002/qj.70089",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "Unmanned aerial vehicles (UAVs) for smart agriculture with machine learning: A system-oriented review of methods, applications, and challenges",
+  "year": 2026,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Neazmul Mowla",
+   "Safat Rahman Chowdhury",
+   "Khaled M. Rabie",
+   "Thokozani Shongwe"
+  ],
+  "venue": "Smart Agricultural Technology",
+  "url": "https://doi.org/10.1016/j.atech.2026.101880",
+  "code": null,
+  "fields": [
+   "environment",
+   "autonomous"
+  ]
+ },
+ {
+  "title": "Adaptive attention optimized deep learning with vision transformers for fine grained earthquake structural damage detection",
+  "year": 2026,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Davood Asadi",
+   "Ferdous Sohel"
+  ],
+  "venue": "Earthquake Spectra",
+  "url": "https://doi.org/10.1002/esp4.70031",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "Real-time fault detection in multirotor UAVs using lightweight deep learning and high-fidelity simulation data with single and double fault magnitudes",
+  "year": 2026,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Davood Asadi",
+   "Ferdous Sohel"
+  ],
+  "venue": "Complex & Intelligent Systems",
+  "url": "https://doi.org/10.1007/s40747-025-02195-y",
+  "code": null,
+  "fields": [
+   "autonomous"
+  ]
+ },
+ {
+  "title": "Aerodynamic coefficient prediction of bio-inspired camber morphing wings with flexible surfaces using an explainable transformer",
+  "year": 2025,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Tahir Durhasan",
+   "Davood Asadi",
+   "Zehan Kesilmiş",
+   "Javad Rashid Jafari"
+  ],
+  "venue": "Aerospace Science and Technology",
+  "url": "https://doi.org/10.1016/j.ast.2025.111557",
+  "code": null,
+  "fields": [
+   "autonomous"
+  ]
+ },
+ {
+  "title": "Energy-Efficient Multi-Agent UAV Path Planning for Green IoT Systems",
+  "year": 2025,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Davood Asadi",
+   "Khaled Rabie",
+   "Xingwang Li"
+  ],
+  "venue": "2025 IEEE 36th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",
+  "url": "https://doi.org/10.1109/pimrc62392.2025.11275529",
+  "code": null,
+  "fields": [
+   "autonomous"
+  ]
+ },
+ {
+  "title": "IoT-enabled real-time UAV path planning for dynamic disaster response",
+  "year": 2025,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Davood Asadi",
+   "Khaled Rabie"
+  ],
+  "venue": "IEEE Internet of Things Magazine",
+  "url": "https://doi.org/10.1109/miot.2025.3609184",
+  "code": null,
+  "fields": [
+   "autonomous",
+   "environment"
+  ]
+ },
+ {
+  "title": "Long-term projections of global, northern hemisphere, and arctic sea ice concentration using statistical and deep learning approaches",
+  "year": 2025,
+  "authors": [
+   "Mehmet Bilgili",
+   "Engin Pinar",
+   "Md. Najmul Mowla",
+   "Tahir Durhasan",
+   "Muhammed M. Aksoy"
+  ],
+  "venue": "Journal of Atmospheric and Solar-Terrestrial Physics",
+  "url": "https://doi.org/10.1016/j.jastp.2025.106634",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "Forecasting near-surface air temperature via SARIMA and LSTM: A regional time-series study",
+  "year": 2025,
+  "authors": [
+   "Muhammed M. Aksoy",
+   "Md. Najmul Mowla",
+   "Mehmet Bilgili",
+   "Engin Pinar",
+   "Tahir Durhasan",
+   "Davood Asadi"
+  ],
+  "venue": "Journal of Atmospheric and Solar-Terrestrial Physics",
+  "url": "https://doi.org/10.1016/j.jastp.2025.106604",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "Experimental motor fault detection and identification of a quadrotor UAV using a hybrid deep learning approach",
+  "year": 2025,
+  "authors": [
+   "Mohammad Khaneghaei",
+   "Davood Asadi",
+   "Md. Najmul Mowla",
+   "Gökay Dişken"
+  ],
+  "venue": "International Journal of Dynamics and Control",
+  "url": "https://doi.org/10.1007/s40435-025-01786-4",
+  "code": null,
+  "fields": [
+   "autonomous"
+  ]
+ },
+ {
+  "title": "Recent advancements in morphing applications: Architecture, artificial intelligence integration, challenges, and future trends-a comprehensive survey",
+  "year": 2025,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Davood Asadi",
+   "Tahir Durhasan",
+   "Javad Rashid Jafari",
+   "Mohammadreza Amoozgar"
+  ],
+  "venue": "Aerospace Science and Technology",
+  "url": "https://doi.org/10.1016/j.ast.2025.110102",
+  "code": null,
+  "fields": [
+   "autonomous"
+  ]
+ },
+ {
+  "title": "A lightweight deep learning model for retinopathy of prematurity classification in ehealth applications",
+  "year": 2025,
+  "authors": [
+   "Neazmul Mowla",
+   "Md. Najmul Mowla",
+   "Khaled Rabie",
+   "Belal Alsinglawi"
+  ],
+  "venue": "2025 International Wireless Communications and Mobile Computing (IWCMC)",
+  "url": "https://doi.org/10.1109/iwcmc65282.2025.11059591",
+  "code": null,
+  "fields": [
+   "health"
+  ]
+ },
+ {
+  "title": "Adaptive hierarchical multi-headed convolutional neural network with modified convolutional block attention for aerial forest fire detection",
+  "year": 2024,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Davood Asadi",
+   "Shamsul Masum",
+   "Khaled Rabie"
+  ],
+  "venue": "IEEE Access",
+  "url": "https://doi.org/10.1109/access.2024.3524320",
+  "code": null,
+  "fields": [
+   "environment",
+   "autonomous"
+  ]
+ },
+ {
+  "title": "Classification precision in endodontic imaging: Advanced deep learning with adaptive squeeze-and-excitation in enhanced VGG-19 and feature pyramid network",
+  "year": 2024,
+  "authors": [
+   "Neazmul Mowla",
+   "Safat Rahman Chowdhury",
+   "Tanvir Ahmed Chowdhury",
+   "Md. Najmul Mowla",
+   "Fariah Mahzabeen"
+  ],
+  "venue": "TENCON 2024 - 2024 IEEE Region 10 Conference (TENCON)",
+  "url": "https://doi.org/10.1109/tencon61640.2024.10902874",
+  "code": null,
+  "fields": [
+   "health"
+  ]
+ },
+ {
+  "title": "UAVs-FFDB: A high-resolution dataset for advancing forest fire detection and monitoring using unmanned aerial vehicles (UAVs)",
+  "year": 2024,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Davood Asadi",
+   "Kadriye Nur Tekeoglu",
+   "Shamsul Masum",
+   "Khaled Rabie"
+  ],
+  "venue": "Data in Brief",
+  "url": "https://doi.org/10.1016/j.dib.2024.110706",
+  "code": null,
+  "fields": [
+   "environment",
+   "autonomous"
+  ]
+ },
+ {
+  "title": "Internet of Things and wireless sensor networks for smart agriculture applications: A survey",
+  "year": 2023,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Neazmul Mowla",
+   "A. F. M. Shahen Shah",
+   "Khaled M. Rabie",
+   "Thokozani Shongwe"
+  ],
+  "venue": "IEEE Access",
+  "url": "https://doi.org/10.1109/access.2023.3346299",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "Wireless communication protocols in smart agriculture: A review on applications, challenges and future trends",
+  "year": 2022,
+  "authors": [
+   "Ercan Avşar",
+   "Md. Najmul Mowla"
+  ],
+  "venue": "Ad Hoc Networks",
+  "url": "https://doi.org/10.1016/j.adhoc.2022.102982",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ },
+ {
+  "title": "Weeds detection networks",
+  "year": 2021,
+  "authors": [
+   "Md. Najmul Mowla",
+   "Mustafa Gok"
+  ],
+  "venue": "2021 Innovations in Intelligent Systems and Applications Conference (ASYU)",
+  "url": "https://doi.org/10.1109/asyu52992.2021.9599046",
+  "code": null,
+  "fields": [
+   "environment"
+  ]
+ }
+]

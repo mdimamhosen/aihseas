@@ -1,0 +1,42 @@
+// ENVIRONMENT BACKDROP: sky, parallax ridges with trees, and light shafts cut by them.
+import * as T from 'three';
+const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+function ridge(seed, hill, trees, W) { const H = W / 4, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), R = rng(seed), k = W / 2048; g.fillStyle = g.strokeStyle = '#fff'; g.lineCap = 'round';
+  const top = x => H * (1 - hill * (.55 + .28 * Math.sin(x / W * 9 + seed) + .17 * Math.sin(x / W * 23 + seed * 2)));
+  g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 6) g.lineTo(x, top(x) - R() * 4 * k); g.lineTo(W, H); g.fill();
+  const palm = (x, h) => { const y = top(x) + 6 * k, lean = (R() - .5) * h * .4, tx = x + lean, ty = y - h, q = (a, m, b, t) => (1 - t) ** 2 * a + 2 * t * (1 - t) * m + t * t * b;
+    for (let i = 0; i <= 24; i++) { const t = i / 24; g.beginPath(); g.arc(q(x, x + lean * .1, tx, t), q(y, y - h * .6, ty, t), h * (.021 - .009 * t) + .4 * k, 0, 7); g.lineWidth = h * .03; g.fill(); g.lineTo(q(x, x + lean * .1, tx, Math.min(1, t + .05)), q(y, y - h * .6, ty, Math.min(1, t + .05))); g.lineWidth = 2 * h * (.021 - .009 * t); g.stroke(); }
+    for (let i = 0; i < 15; i++) { const a = -Math.PI * 1.12 + i / 14 * Math.PI * 1.24 + (R() - .5) * .2, l = h * (.34 + R() * .13), up = Math.max(0, -Math.sin(a)), ex = tx + Math.cos(a) * l, ey = ty + Math.sin(a) * l * .75 + l * .3, mx = tx + Math.cos(a) * l * .6, my = ty + Math.sin(a) * l * .95 - l * .12 * up;   // each frond: a curved rib with swept-back leaflets on both sides
+      g.lineWidth = Math.max(.8, h * .008); g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(mx, my, ex, ey); g.stroke();
+      for (let j = 3; j < 30; j++) { const t = j / 30, px = q(tx, mx, ex, t), py = q(ty, my, ey, t), an = Math.atan2(q(ty, my, ey, Math.min(1, t + .04)) - py, q(tx, mx, ex, Math.min(1, t + .04)) - px), len = l * .24 * Math.pow(Math.sin(3.14 * (t * .86 + .1)), .7); for (const s of [-1, 1]) { const b = an + s * (.75 - t * .35); g.lineWidth = Math.max(.7, h * .0075); g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + Math.cos(b) * len * .6, py + Math.sin(b) * len * .6, px + Math.cos(b) * len, py + Math.sin(b) * len + len * .28); g.stroke(); } } } };
+  const broad = (x, h) => { const y = top(x) + 6 * k; for (let b = 0; b < 5; b++) { const bx = x + (b - 2) * h * .17 + (R() - .5) * h * .08, by = y - h * (.52 + .3 * Math.sin((b + .5) / 5 * 3.14) + R() * .08); g.lineWidth = h * .022; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x, y - h * .35, bx, by); g.stroke();   // trunk splits, leaves gather in soft clumps
+      for (let i = 0; i < 230; i++) { const a = R() * 6.28, d = Math.pow(R(), .6) * h * .2; g.beginPath(); g.ellipse(bx + Math.cos(a) * d * 1.25, by + Math.sin(a) * d * .8, h * (.008 + R() * .02), h * (.006 + R() * .012), R() * 3, 0, 7); g.fill(); } } g.lineWidth = h * .04; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - h * .3); g.stroke(); };
+  const reeds = () => { for (let c = 0; c < 26; c++) { const x0 = R() * W; for (let i = 0; i < 26; i++) { const x = x0 + (R() - .5) * 110 * k, h = H * (.05 + R() * .13), l = (R() - .5) * h * .7, y = top(x) + 4 * k; g.lineWidth = 1.6 * k; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x, y - h * .7, x + l, y - h); g.stroke(); if (R() < .3) { g.beginPath(); g.ellipse(x + l, y - h, 2.2 * k, 9 * k, l / h, 0, 7); g.fill(); } } } }; if (trees < 10) reeds();
+  for (let i = 0; i < trees; i++) { const x = R() * W; R() < .4 ? palm(x, H * (.2 + R() * .2)) : broad(x, H * (.12 + R() * .15)); }
+  g.fillRect(0, H - 3, W, 3); const t = new T.CanvasTexture(c); t.anisotropy = 4; return t; }
+
+export function makeBackdrop(renderer, small) {
+  const api = { plain: false };
+  const scene = new T.Scene(), U = { uOcc: { value: 0 }, uSun: { value: new T.Vector2(.7, .6) }, uAsp: { value: 1 }, uEnv: { value: 0 }, uBg: { value: new T.Color() }, uGrid: { value: new T.Color() }, uGA: { value: 0 }, uRes: { value: new T.Vector2(1, 1) }, uShift: { value: 0 } };
+  const full = (frag, o = {}) => { const m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: frag, ...o })); m.frustumCulled = false; return m; };
+  const sky = full(`varying vec2 v;uniform vec2 uSun,uRes;uniform vec3 uBg,uGrid;uniform float uAsp,uOcc,uEnv,uGA,uShift;
+    float gr(float s,vec2 p){vec2 q=abs(fract(p/s-.5)-.5)*s;return 1.-smoothstep(.35,1.1,min(q.x,q.y));}
+    void main(){vec2 d=(v-uSun)*vec2(uAsp,1.);float l=length(d);float u=uRes.y/44.;vec2 p=v*uRes+vec2(uShift*u,0.);
+      vec3 b=mix(uBg,uGrid,(gr(u,p)*.38+gr(u*5.,p)*.62)*uGA);
+      vec3 c=mix(vec3(.98,.80,.50),vec3(.80,.52,.33),smoothstep(0.,.45,l));c=mix(c,vec3(.27,.31,.33),smoothstep(.25,1.15,l));
+      vec3 o=vec3(1.,.82,.5)*(smoothstep(.27,.03,l)*2.+smoothstep(.75,0.,l)*.1)*uEnv;gl_FragColor=vec4(mix(mix(b,c,uEnv),o,uOcc),1.);}`, { uniforms: U }); sky.renderOrder = -20; scene.add(sky);
+  const few = small ? .55 : 1, defs = [[-46, .34, 54, '#8b6a4b'], [-33, .30, 30, '#5d5140'], [-23, .26, 15, '#3a4136'], [-15, .18, 4, '#1f2b27']], layers = [];
+  const steps = defs.map(([z, hill, n, col], i) => () => { const w = (9 - z) * (small ? 1.25 : 1.75), h = w / 4, geo = new T.PlaneGeometry(w * 2, h * 6); geo.translate(0, -h * 2.5, 0); const uv = geo.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * 2 - .5, uv.getY(k) * 6 - 5);   // the hills carry on, mirrored, past both edges of a wide screen
+    const m = new T.Mesh(geo, new T.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { ...U, uMap: { value: ridge(i * 733 + 57, hill, Math.round(n * few), small ? 1024 : 2048) }, uC: { value: new T.Color().setStyle(col, T.LinearSRGBColorSpace) } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'varying vec2 v;uniform sampler2D uMap;uniform vec3 uC;uniform float uOcc,uEnv;void main(){float a=texture2D(uMap,v).a*smoothstep(.15,.8,uEnv);if(a<.01)discard;gl_FragColor=vec4(mix(uC+vec3(.16,.12,.07)*(1.-max(v.y,0.))*step(.1,uC.r),vec3(0.),uOcc),a);}' }));
+    m.material.uniforms.uMap.value.wrapS = T.MirroredRepeatWrapping;
+    m.userData = { y: h / 2 - 2.3, i }; m.position.set((i % 2 ? 1 : -1) * 1.2, 0, z); m.renderOrder = i - 10; scene.add(m); layers.push(m); renderer.initTexture(m.material.uniforms.uMap.value); });
+  const opt = { type: T.HalfFloatType, depthBuffer: false }, occ = new T.WebGLRenderTarget(4, 4, opt), ray = new T.WebGLRenderTarget(4, 4, opt), one = new T.Camera(), S = small ? 30 : 56, wrap = m => { const s = new T.Scene(); s.add(m); return s; }, K = { value: 0 };
+  const blur = wrap(full(`varying vec2 v;uniform sampler2D t;uniform vec2 uSun;void main(){vec2 p=v,d=(v-uSun)/${S}.*.92;p-=d*.6*fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5);float w=1.;vec3 c=vec3(0.);for(int i=0;i<${S};i++){p-=d;c+=texture2D(t,clamp(p,.002,.998)).rgb*w;w*=.975;}c/=${S * .46};gl_FragColor=vec4((1.-exp(-c*1.5))*vec3(.9,.82,.66),1.);}`, { uniforms: { t: { value: occ.texture }, uSun: U.uSun } }));
+  const add = wrap(full('varying vec2 v;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(texture2D(t,v).rgb*k,1.);}', { uniforms: { t: { value: ray.texture }, k: K }, transparent: true, blending: T.CustomBlending, blendSrc: T.OneMinusDstColorFactor, blendDst: T.OneFactor })), v3 = new T.Vector3();
+  return Object.assign(api, { U, steps, scene, rayTex: ray.texture,
+    size(w, h) { occ.setSize(w / 3 | 0, h / 3 | 0); ray.setSize(w / 3 | 0, h / 3 | 0); U.uAsp.value = w / h; U.uRes.value.set(w, h); },
+    draw(cam, env, portrait) { U.uEnv.value = env; layers.forEach(m => { m.visible = env > .1; m.position.y = m.userData.y - (1 - env) * (1.5 + m.userData.i * 1.4); });
+      if (env > .02 && !api.plain) { v3.set(portrait ? 7 : 17, (portrait ? 13.5 : 12.5) - (1 - env) * 12, -60).project(cam); U.uSun.value.set(v3.x * .5 + .5, v3.y * .5 + .5); U.uOcc.value = 1; renderer.setRenderTarget(occ); renderer.clear(); renderer.render(scene, cam); U.uOcc.value = 0; renderer.setRenderTarget(ray); renderer.render(blur, one); renderer.setRenderTarget(null); }
+      renderer.render(scene, cam); if (env > .02 && !api.plain) { K.value = env; renderer.render(add, one); } } });
+}

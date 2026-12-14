@@ -1,0 +1,7 @@
+{
+  // Static site on Cloudflare. Upload with the steps in README.md
+  "name": "ai-hseas-lab",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "workers_dev": true
+}

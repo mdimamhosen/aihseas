@@ -40,3 +40,4 @@ Opening `dist/index.html` by double click shows the text but not the 3D story.
 
 The opening plays once per visit. A reload, the Back button or a link to one section shows the page straight away. To see the opening again, open the site in a new tab. Add `?hold=0.5` to freeze the loader half way, or `?open=0.4` to freeze the reveal.
 # aihseas
+# aihseas

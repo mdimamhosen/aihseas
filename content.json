@@ -1,0 +1,39 @@
+{
+  "_help": "Edit this file, then run: node build.mjs. Leave a value as null if you do not know it yet. Never guess.",
+  "textApproved": false,
+  "lab": {
+    "short": "AI-HSEAS",
+    "full": "Applied Artificial Intelligence for Health, Speech, Environment and Autonomous Systems Lab",
+    "intro": "We teach machines to read the signals that matter to people.",
+    "university": null,
+    "department": null,
+    "address": null,
+    "email": "asif.aihseaslab@gmail.com",
+    "siteUrl": null
+  },
+  "fields": [
+    { "id": "health", "name": "Health", "text": "A heartbeat is a signal. So is a scan, a cough, a trembling hand. We study how machines can read them early enough to help." },
+    { "id": "speech", "name": "Speech", "text": "A voice is a landscape that changes every few milliseconds. We study how machines can hear all of it, in the languages people really speak." },
+    { "id": "environment", "name": "Environment", "text": "Rivers, air and weather are always reporting. We study how to read that record and give people more time to act." },
+    { "id": "autonomous", "name": "Autonomous systems", "text": "A machine that moves has to understand the street before it goes anywhere. The red line is the way it chose." }
+  ],
+  "closing": "Four fields. One habit: start with the signal.",
+  "supervisor": {
+    "name": "Md. Najmul Mowla",
+    "nameChecked": false,
+    "title": null,
+    "affiliation": "Adana Alparslan Türkeş Science and Technology University",
+    "bio": null,
+    "photo": "images/supervisor.png",
+    "links": { "Google Scholar": "https://scholar.google.com/citations?user=WIIgpjYAAAAJ&hl=en", "ResearchGate": "https://www.researchgate.net/profile/Md-Najmul-Mowla", "ORCID": null, "LinkedIn": "https://www.linkedin.com/in/mdnajmulmowla/" }
+  },
+  "people": [],
+  "publications": [
+    {"title": "Explainable machine learning assisted SCAPS 1D optimization of lead free Cs2TiBr6/MASnI3 dual absorber perovskite solar cells", "year": 2026, "authors": ["Rabbi Al Nahiyan", "Md. Najmul Mowla", "Md. Adnan Sami"], "venue": "Materials Chemistry and Physics", "url": "https://doi.org/10.1016/j.matchemphys.2026.133353", "code": null, "fields": []}
+  ],
+  "doors": {
+    "join": { "title": "Join the lab", "text": "For students. Tell us which of the four fields you want to work in, and show us something you have built or written.", "button": "Write about joining" },
+    "collaborate": { "title": "Work with us", "text": "For hospitals, companies, agencies and other labs. Bring a problem and, if you can, the data behind it.", "button": "Propose a project" },
+    "read": { "title": "Read the research", "text": "For researchers. Papers, code and data, sorted by field.", "button": "See publications" }
+  }
+}
