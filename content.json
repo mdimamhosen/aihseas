@@ -32,7 +32,7 @@
     {"title": "Explainable machine learning assisted SCAPS 1D optimization of lead free Cs2TiBr6/MASnI3 dual absorber perovskite solar cells", "year": 2026, "authors": ["Rabbi Al Nahiyan", "Md. Najmul Mowla", "Md. Adnan Sami"], "venue": "Materials Chemistry and Physics", "url": "https://doi.org/10.1016/j.matchemphys.2026.133353", "code": null, "fields": []}
   ],
   "doors": {
-    "join": { "title": "Join the lab", "text": "For students. Tell us which of the four fields you want to work in, and show us something you have built or written.", "button": "Write about joining" },
+    "join": { "title": "Join the lab", "text": "For students. Tell us which of the four fields you want to work in, and show us something you have built or written.", "button": "Join the lab", "url": "https://www.researchbuddy.tech/lab/applied-artificial-intelligence-for-health-speech-environmen" },
     "collaborate": { "title": "Work with us", "text": "For hospitals, companies, agencies and other labs. Bring a problem and, if you can, the data behind it.", "button": "Propose a project" },
     "read": { "title": "Read the research", "text": "For researchers. Papers, code and data, sorted by field.", "button": "See publications" }
   }

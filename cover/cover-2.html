@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>AI-HSEAS cover 2, 1600 x 533</title>
+<style>
+@font-face{font-family:Anybody;src:url(../fonts/anybody.woff2);font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Atkinson;src:url(../fonts/atkinson.woff2);font-weight:200 800}
+*{margin:0;box-sizing:border-box}html,body{width:1600px;height:533px;overflow:hidden;background:#0c1916}
+body{position:relative;color:#f3ecd8;font:500 18px/1.3 Atkinson}body>*{position:absolute}canvas{left:0;top:0;width:1600px;height:533px}
+.n{left:168px;top:134px;font:800 70px/1 Anybody;font-stretch:150%;letter-spacing:-.01em;white-space:nowrap}
+h1{left:172px;top:222px;font:650 30px/1.18 Anybody;font-stretch:100%;white-space:nowrap}
+.who{left:172px;top:350px;white-space:nowrap;font-size:19px;display:flex;gap:30px}.who b{color:#f0b765;font-weight:700}
+.l{transform:translateX(-50%);font-weight:650;font-size:17.5px;line-height:1;white-space:nowrap;text-shadow:0 0 6px #0c1916,0 0 10px #0c1916,0 0 14px #0c1916}
+</style><canvas id="c"></canvas>
+<p class="n">AI-HSEAS</p><h1>Applied Artificial Intelligence for<br>Health, Speech, Environment<br>and Autonomous Systems Lab</h1>
+<p class="who"><span><b>Supervisor</b>&ensp;Md. Najmul Mowla Asif</span><span>asif.aihseaslab@gmail.com</span></p>
+<script>
+const D = devicePixelRatio, c = document.getElementById('c'), g = c.getContext('2d'); c.width = 1600 * D; c.height = 533 * D; g.scale(D, D);
+const R = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(77), TAU = 6.28318, ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const dot = (x, y, r, col, a) => { g.globalAlpha = Math.min(1, a); g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const glow = (x, y, rx, ry, col, a) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); const q = g.createRadialGradient(0, 0, 0, 0, 0, rx); q.addColorStop(0, `rgba(${col},${a})`); q.addColorStop(.4, `rgba(${col},${a * .4})`); q.addColorStop(1, `rgba(${col},0)`); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(-rx, -rx, 2 * rx, 2 * rx); g.restore(); };
+/* sky */
+const HY = 158, SX = 1478; g.fillStyle = '#0c1916'; g.fillRect(0, 0, 1600, 533);
+glow(SX, HY, 760, 330, '214,120,60', .55); glow(SX, HY, 330, 190, '255,196,110', .75); glow(SX, HY - 6, 90, 80, '255,244,205', 1);
+for (let i = 0; i < 330; i++) { const x = 560 + R() * 1040, y = R() * 165; dot(x, y, .4 + R() ** 4 * 1.5, '#ffe9bd', (.15 + R() * .6) * ss(560, 900, x)); }
+/* land: rows of dots, far to near, each row hides what is behind it */
+const hs = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
+const no = (x, z) => { const i = Math.floor(x), j = Math.floor(z), f = x - i, k = z - j, u = f * f * (3 - 2 * f), v = k * k * (3 - 2 * k); return (hs(i, j) * (1 - u) + hs(i + 1, j) * u) * (1 - v) + (hs(i, j + 1) * (1 - u) + hs(i + 1, j + 1) * u) * v; };
+const F = 700, H = 3, land = (X, z) => { const m = ss(27, 48, z); return m * (no(X * .11 + 3, z * .13) ** 1.6 * 9 + no(X * .4, z * .4) * 1.6) + (1 - m) * no(X * .5, z * .5) * .22; };
+const col = (a, b, t) => `rgb(${a.map((v, i) => v + (b[i] - v) * t | 0)})`;
+for (let i = 0; i < 74; i++) { const z = 62 * Math.pow(5.2 / 62, i / 73), pts = []; for (let x = 520; x <= 1604; x += 1.25) { const X = (x - 1150) / F * z, h = land(X, z) * (1 - .9 * Math.exp(-(((x - SX) / 105) ** 2))); pts.push([x, HY + F * (H - h) / z, h]); }
+  const grd = g.createLinearGradient(520, 0, 900, 0); grd.addColorStop(0, 'rgba(12,25,22,0)'); grd.addColorStop(1, 'rgba(12,25,22,.93)'); g.globalAlpha = 1; g.fillStyle = grd; g.beginPath(); g.moveTo(520, 533); pts.forEach(p => g.lineTo(p[0], p[1])); g.lineTo(1604, 533); g.fill();
+  for (const [x, y, h] of pts) { if (R() < .16) continue; const near = Math.exp(-(((x - SX) / 300) ** 2)), hi = Math.min(1, h / 5); dot(x + R(), y + R() * .5, .4 + 2.5 / z, col([92, 134, 112], [255, 205, 128], Math.min(1, near * .75 + hi * .6)), (.2 + near * .4 + hi * .5) * ss(600, 960, x)); } }
+/* the red line: heartbeat, then a road through all eight, up to the sunrise */
+const G = (x, m, w, a) => a * Math.exp(-(((x - m) / w) ** 2)), ecg = x => G(x, .2, .035, .13) + G(x, .28, .012, -.16) + G(x, .31, .015, 1) + G(x, .345, .014, -.3) + G(x, .55, .055, .26);
+const road = []; for (let x = -10; x < 860; x += .5) road.push([x, 412 - ecg((x - 734) / 160) * 82]);
+const key = [[860, 412], [895, 398], [945, 381], [1020, 377], [1100, 381], [1185, 377], [1265, 381], [1350, 377], [1430, 379], [1510, 366], [1556, 332], [1530, 294], [1440, 268], [1310, 250], [1235, 247], [1160, 250], [1085, 247], [1010, 250], [935, 246], [862, 240], [838, 223], [885, 211], [1030, 206], [1220, 203], [1370, 196], [1440, 184], [1470, 170], [SX, 160]];
+for (let i = 0; i < key.length - 1; i++) { const p = k => key[Math.max(0, Math.min(key.length - 1, k))], [a, b, d, e] = [p(i - 1), p(i), p(i + 1), p(i + 2)]; for (let t = 0; t < 1; t += .01) road.push([0, 1].map(k => .5 * (2 * b[k] + (d[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * d[k] - e[k]) * t * t + (3 * b[k] - a[k] - 3 * d[k] + e[k]) * t * t * t))); }
+const N0 = 1740, wide = (i, y) => i < N0 ? 3.4 : Math.max(.9, 3.4 * Math.min(1, (y - 135) / 215)); g.lineCap = 'round';
+{ const o = document.createElement('canvas'), q = o.getContext('2d'); o.width = c.width; o.height = c.height; q.scale(D, D); q.lineCap = 'round'; q.strokeStyle = '#f04a29'; for (let i = 1; i < road.length; i++) { q.lineWidth = wide(i, road[i][1]); q.beginPath(); q.moveTo(...road[i - 1]); q.lineTo(...road[i]); q.stroke(); }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); for (const [bl, al] of [[14, .55], [4, .5], [0, 1]]) { g.filter = bl ? `blur(${bl * D}px)` : 'none'; g.globalAlpha = al; g.drawImage(o, 0, 0); } g.restore(); }
+/* eight things made of light. Every shape fills about -1..1, y up, and returns [x, y, z, tone] */
+const seg = (a, b, tn = 0) => { const t = R(); return [...a.map((v, i) => v + (b[i] - v) * t), tn]; }, pick = a => a[R() * a.length | 0], arc = (x, y, r, a0, a1, tn = 1) => { const a = a0 + (a1 - a0) * R(); return [x + Math.cos(a) * r, y + Math.sin(a) * r, 0, tn]; };
+const boxE = (w, h, d, y0) => { const s = () => R() < .5 ? -1 : 1, k = R() * 3 | 0, t = R() * 2 - 1; return [(k === 0 ? t : s()) * w, y0 + (k === 1 ? t : s()) * h, (k === 2 ? t : s()) * d, 0]; };
+const bolt = [[.18, 1], [-.55, -.12], [-.06, -.12], [-.22, -1], [.55, .22], [.06, .22], [.5, 1]], inside = (x, y) => { let o = false; for (let i = 0, j = 6; i < 7; j = i++) { const [a, b] = bolt[i], [d, e] = bolt[j]; if ((b > y) !== (e > y) && x < (d - a) * (y - b) / (e - b) + a) o = !o; } return o; };
+const S = {
+  heart() { if (R() < .16) { const x = R() * 2 - 1; return [x * .78, .12 + ecg(x * .3 + .33) * .5, .56, 0]; } const t = R() * TAU, k = 1 - R() ** 2.2, q = Math.sqrt(1 - k * k), x = 16 * Math.sin(t) ** 3, y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); return [x * k / 17, (y * k + 2) / 16, (R() < .5 ? -1 : 1) * q * .5, 3]; },
+  voice() { const i = R() * 11 | 0, h = [.18, .36, .62, .4, .82, 1, .7, .9, .5, .3, .16][i], a = R() * TAU; return [(i - 5) * .19, (R() * 2 - 1) * h, Math.sin(a) * .06, Math.abs(i - 5) < 3 ? 1 : 0].map((v, k) => k ? v : v + Math.cos(a) * .055); },
+  sprout() { const u = R(); if (u < .16) { const t = R(); return [Math.sin(t * 2) * .06, -1 + t * 1.15, 0, 0]; } if (u < .3) { const a = R() * TAU, r = Math.sqrt(R()); return [Math.cos(a) * r * .75, -1 + (1 - r * r) * .16, Math.sin(a) * r * .5, 1]; }
+    const s = R() < .5 ? -1 : 1, t = R(), w = (R() * 2 - 1), L = s < 0 ? 1.0 : .86, ed = R() < .4 ? Math.sign(w) : R() < .25 ? 0 : w, wd = Math.sin(t ** .8 * 3.14) * .3; return [.05 + s * t * L * .95 - s * ed * wd * .55, .12 + t * L * .72 + ed * wd * .8, ed * wd * .5, 4]; },
+  drone() { const u = R(), s = R() < .5 ? -1 : 1, q = R() < .5 ? -1 : 1; if (u < .5) { const a = R() * TAU, r = R() < .7 ? .4 : R() * .4; return [s * .66 + Math.cos(a) * r, .28, q * .6 + Math.sin(a) * r, 1]; } if (u < .68) return seg([s * .15, .02, q * .15], [s * .66, .24, q * .6]); if (u < .88) { const a = R() * TAU, b = Math.acos(R() * 2 - 1); return [Math.sin(b) * Math.cos(a) * .3, Math.cos(b) * .16, Math.sin(b) * Math.sin(a) * .3, 0]; } if (u < .95) { const a = R() * TAU; return [Math.cos(a) * .1, -.26 + Math.sin(a) * .1, .2, 2]; } return seg([s * .2, -.1, q * .15], [s * .36, -.48, q * .2]); },
+  tower() { const u = R(); if (u < .28) return arc(0, .62, pick([.26, .44, .62]), -.7, .7); if (u < .56) return arc(0, .62, pick([.26, .44, .62]), 2.44, 3.84); if (u < .6) { const a = R() * TAU, r = R() * .08; return [Math.cos(a) * r, .62 + Math.sin(a) * r, 0, 2]; }
+    const w = y => .46 * (.62 - y) / 1.62 + .02, l = pick([-1, -.62, -.28, .02, .27]), n = { '-1': -.62, '-0.62': -.28, '-0.28': .02, '0.02': .27, '0.27': .5 }[l], K = [[-1, -1], [1, -1], [1, 1], [-1, 1]], i = R() * 4 | 0, a = K[i], b = K[(i + 1) % 4]; return R() < .5 ? seg([a[0] * w(l), l, a[1] * w(l)], [a[0] * w(n), n, a[1] * w(n)]) : seg([a[0] * w(l), l, a[1] * w(l)], [b[0] * w(n), n, b[1] * w(n)]); },
+  iot() { const u = R(); if (u < .34) return arc(0, -.12, pick([.3, .56, .82]), .8, 2.34); if (u < .38) { const a = R() * TAU, r = R() * .08; return [Math.cos(a) * r, -.1 + Math.sin(a) * r, 0, 2]; } if (u < .7) return boxE(.72, .15, .42, -.62); if (u < .8) return [(pick([-.4, -.15, .1]) + R() * .09), -.62 + R() * .07, .42, 2]; if (u < .9) { const s = R() < .5 ? -1 : 1; return seg([s * .58, -.47, 0], [s * .74, .3, 0]); } return [(R() * 2 - 1) * .72, -.47, (R() * 2 - 1) * .42, 0]; },
+  bolt() { if (R() < .55) { const i = R() * 7 | 0, p = seg([...bolt[i], 0], [...bolt[(i + 1) % 7], 0], 1); p[2] = R() < .6 ? .16 : R() * .32 - .16; return p; } for (;;) { const x = R() * 1.2 - .6, y = R() * 2 - 1; if (inside(x, y)) return [x, y, .16, 1]; } },
+  globe() { const u = R(), a = R() * TAU; let la, lo; if (u < .3) { la = pick([-60, -30, 0, 30, 60]) / 57.3; lo = a; } else if (u < .58) { lo = (R() * 12 | 0) * TAU / 12; la = Math.asin(R() * 2 - 1); } else { for (let i = 0; i < 30; i++) { la = Math.asin(R() * 2 - 1); lo = R() * TAU; if (no(lo * 1.5 + 4, la * 2.1 + 9) > .56) break; } } return [Math.cos(la) * Math.sin(lo) * .92, Math.sin(la) * .92, Math.cos(la) * Math.cos(lo) * .92, u < .58 ? 0 : 4]; } };
+const TONE = ['#f3ecd8', '#ffc56e', '#ff5a34', '#ff7a5c', '#a9d9a0'];
+const put = (shape, name, x, base, size, yaw, tilt, lift = 0, n = 17000) => { const cy = base - size - lift; glow(x, base, size * 1.35, size * .3, '8,18,16', .95); glow(x, cy, size * 1.7, size * 1.6, '12,25,22', .8); glow(x, base, size * .9, size * .16, '255,190,110', .35);
+  const P = []; for (let i = 0; i < n; i++) { const [a, b, d, t] = S[shape](), X = a * Math.cos(yaw) + d * Math.sin(yaw), Z = d * Math.cos(yaw) - a * Math.sin(yaw), Y = b * Math.cos(tilt) - Z * Math.sin(tilt), W = Z * Math.cos(tilt) + b * Math.sin(tilt), k = 4 / (4 - W); P.push([x + X * size * k, cy - Y * size * k, W, t]); }
+  P.sort((a, b) => a[2] - b[2]); for (const [a, b, z, t] of P) dot(a, b, .37 + z * .07, TONE[t], .74 + z * .4);
+  const e = document.createElement('div'); e.className = 'l'; e.textContent = name; e.style.cssText = `left:${x}px;top:${base + 11}px`; document.body.append(e); };
+put('globe', 'Climate', 860, 238, 43, .4, .35); put('bolt', 'Energy', 1010, 248, 45, .45, .05); put('iot', 'IoT', 1160, 248, 48, .35, .22); put('tower', '5G/6G', 1310, 248, 50, .3, .06);
+put('heart', 'eHealth', 935, 378, 48, -.35, .05); put('voice', 'Speech AI', 1100, 378, 48, .3, .05); put('sprout', 'Agriculture', 1265, 378, 48, .15, .1); put('drone', 'UAVs', 1430, 378, 58, .5, .42, -4);
+{ const im = g.getImageData(0, 0, c.width, c.height), d = im.data; for (let i = 0; i < d.length; i += 4) { const n = (Math.random() * 2 - 1) * 2; d[i] += n; d[i + 1] += n; d[i + 2] += n; } g.putImageData(im, 0, 0); }  // stops visible steps in the dark gradients
+document.fonts.ready.then(() => document.title = 'ready');
+</script></html>
